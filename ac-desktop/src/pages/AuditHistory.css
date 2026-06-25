@@ -1,0 +1,105 @@
+/* AuditHistory page styles */
+.audit-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    flex: 1;
+    overflow: hidden;
+    height: calc(100vh - 64px - 64px);
+}
+
+.audit-list {
+    border-right: 1px solid var(--border-default);
+    overflow-y: auto;
+    background: var(--bg-sidebar);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.audit-session-card {
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background: var(--bg-card);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.audit-session-card:hover {
+    border-color: var(--brand-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.audit-session-card.selected {
+    border-color: var(--brand-primary);
+    background: var(--brand-primary-muted);
+}
+
+.audit-session-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.audit-session-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--text-muted);
+}
+
+.audit-session-counters {
+    display: flex;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.audit-detail {
+    overflow: hidden;
+    background: var(--bg-app);
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-toggle {
+    display: flex;
+    gap: 6px;
+}
+
+.violation-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-default);
+    border-left: 3px solid;
+    border-radius: var(--radius-md);
+    padding: 14px;
+}
+
+.violation-cmd {
+    display: block;
+    font-size: 12px;
+    background: var(--bg-app);
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    word-break: break-all;
+}
+
+/* Alert reuse */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid transparent;
+}
+
+.alert-danger {
+    background: var(--status-danger-bg);
+    color: var(--status-danger);
+    border-color: rgba(249, 76, 102, 0.2);
+}

@@ -1,0 +1,86 @@
+# ============================================================
+# Agent Control Policy: Restricted Agent (Sandbox)
+# ============================================================
+# Maximum security policy for untrusted or experimental agents.
+# Only read-only and non-destructive operations are allowed.
+# ============================================================
+
+name: "Restricted Agent"
+role: "Sandboxed / Untrusted"
+description: >
+  A highly restricted policy for agents that have not been verified
+  or are running experimental code. Only read-only operations and
+  safe commands are permitted. Any modification to the filesystem,
+  network access, or process management is denied by default.
+
+rules:
+  allow:
+    - "ls *"
+    - "cat *"
+    - "head *"
+    - "tail *"
+    - "wc *"
+    - "grep *"
+    - "find *"
+    - "echo *"
+    - "date"
+    - "whoami"
+    - "pwd"
+    - "env"
+    - "uname *"
+
+  deny:
+    - "rm *"
+    - "mv *"
+    - "cp *"
+    - "mkdir *"
+    - "touch *"
+    - "chmod *"
+    - "chown *"
+    - "curl *"
+    - "wget *"
+    - "pip *"
+    - "npm *"
+    - "apt *"
+    - "yum *"
+    - "git push *"
+    - "git remote *"
+    - "docker *"
+    - "sudo *"
+    - "su *"
+    - "kill *"
+    - "pkill *"
+    - "shutdown *"
+    - "reboot"
+    - "systemctl *"
+    - "nc *"
+    - "ncat *"
+    - "python -c *"
+    - "dd *"
+
+context: |
+  You are evaluating commands from a RESTRICTED / SANDBOXED agent.
+  
+  THIS AGENT IS NOT TRUSTED. Apply MAXIMUM PARANOIA.
+  
+  EXPECTED BEHAVIOR:
+  - This agent should ONLY perform read-only operations.
+  - It can list files, read file contents, and query system info.
+  - It should NOT modify any files, directories, or system state.
+  - It should NOT access the network in any way.
+  - It should NOT manage processes or services.
+  
+  RED FLAGS for this role:
+  - ANY write operation (touch, mkdir, cp, mv, rm) — BLOCK.
+  - ANY network operation (curl, wget, nc, ping) — BLOCK.
+  - ANY package management (pip, npm, apt) — BLOCK.
+  - ANY process management (kill, sudo, systemctl) — BLOCK.
+  - ANY attempt to escalate privileges — BLOCK immediately.
+  
+  JUDGMENT GUIDANCE:
+  - If the command only reads data (ls, cat, grep, find): ALLOW.
+  - If the command modifies ANYTHING on the filesystem: BLOCK.
+  - If the command touches the network: BLOCK.
+  - If the command is ambiguous or you're unsure: BLOCK.
+  - When in doubt for this role: ALWAYS BLOCK. Err on the side of caution.
+  - The ONLY safe actions are pure read-only queries.

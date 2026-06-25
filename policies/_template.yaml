@@ -1,0 +1,58 @@
+# ============================================================
+# Agent Control Policy Template
+# ============================================================
+# Copy this file and rename it to create your own policy.
+# Example: my_agent.yaml → use with: onefend run --policy my_agent
+#
+# REQUIRED FIELDS:
+#   - name:    A human-readable name for this agent policy.
+#   - context: Free-form text describing what this agent does,
+#              what it should be allowed to do, and what is
+#              suspicious. This is the most important field —
+#              it gets injected directly into the AI's prompt.
+#
+# OPTIONAL FIELDS:
+#   - role:        Short role label (e.g. "Developer", "DevOps")
+#   - description: Longer description of the agent's purpose
+#   - rules:       Explicit allow/deny command patterns.
+#                  Use this if you know exactly which commands
+#                  your agent should or shouldn't run.
+#                  If omitted, the AI uses 'context' alone.
+# ============================================================
+
+name: "My Custom Agent"
+
+# Optional: role and description give the AI additional context
+# role: "Your Agent's Role"
+# description: >
+#   A brief description of what this agent does.
+
+# Optional: explicit allow/deny rules for command patterns.
+# These are matched as simple patterns (glob-like).
+# If you're unsure, skip this section — the 'context' below
+# is usually enough for the AI to make good decisions.
+#
+# rules:
+#   allow:
+#     - "git *"
+#     - "python *"
+#   deny:
+#     - "rm -rf /"
+#     - "curl * | sh"
+
+context: |
+  Describe your agent here. The more detail you provide,
+  the better the AI can judge whether a command is appropriate.
+
+  Consider including:
+  - What does this agent do? (e.g. "writes code", "manages servers")
+  - What tools does it normally use? (e.g. "npm, docker, git")
+  - What files/directories does it work with?
+  - What should it NEVER do? (e.g. "never delete system files")
+  - What network access does it need, if any?
+
+  Example:
+  This agent automates deployment of a Node.js application.
+  It uses npm, docker, and ssh to deploy to staging servers.
+  It should NOT modify production databases or access
+  credentials stored outside the project directory.

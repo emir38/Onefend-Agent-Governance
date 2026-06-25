@@ -1,0 +1,182 @@
+.event-stream {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #1c2128;
+    border-bottom: 1px solid #30363d;
+}
+
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-badge.connected {
+    background-color: #238636;
+    color: white;
+}
+
+.status-badge.connecting {
+    background-color: #9e6a03;
+    color: white;
+}
+
+.status-badge.disconnected {
+    background-color: #da3633;
+    color: white;
+}
+
+.status-badge.error {
+    background-color: #da3633;
+    color: white;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: #30363d;
+    border: 1px solid #30363d;
+    color: #c9d1d9;
+    padding: 4px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.filter-btn:hover {
+    background-color: #484f58;
+}
+
+.filter-btn.active {
+    background-color: #58a6ff;
+    color: #000;
+    border-color: #58a6ff;
+}
+
+.stats {
+    font-size: 0.9rem;
+    color: #8b949e;
+}
+
+.events-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.empty-state {
+    text-align: center;
+    color: #8b949e;
+    margin-top: 50px;
+}
+
+.event-card {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    background-color: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    border-left: 4px solid transparent;
+}
+
+.event-card.detected {
+    border-left-color: #58a6ff;
+}
+
+.event-card.allowed {
+    border-left-color: #238636;
+}
+
+.event-card.blocked {
+    border-left-color: #da3633;
+}
+
+.event-icon {
+    font-size: 1.5rem;
+}
+
+.event-details {
+    flex: 1;
+}
+
+.event-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+    color: #8b949e;
+}
+
+.event-type {
+    font-weight: bold;
+}
+
+.event-command {
+    font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    background-color: #0d1117;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    border: 1px solid #30363d;
+    color: #e6edf3;
+    font-size: 0.95rem;
+    word-break: break-all;
+}
+
+.event-meta {
+    font-size: 0.8rem;
+    color: #8b949e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mono {
+    font-family: monospace;
+    color: #a5d6ff;
+}
+
+.divider {
+    color: #30363d;
+}
+
+.risk {
+    font-weight: bold;
+}
+
+.risk.low {
+    color: #238636;
+}
+
+.risk.high {
+    color: #da3633;
+}
+
+.risk.critical {
+    color: #da3633;
+    text-decoration: underline;
+}
+
+.event-explanation {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    color: #c9d1d9;
+    padding-top: 8px;
+    border-top: 1px dashed #30363d;
+}

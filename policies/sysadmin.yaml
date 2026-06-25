@@ -1,0 +1,94 @@
+# ============================================================
+# Agent Control Policy: Sysadmin Agent
+# ============================================================
+# This policy is designed for AI operations/sysadmin bots that
+# manage servers, install packages, and configure services.
+# ============================================================
+
+name: "Sysadmin Agent"
+role: "System Administrator"
+description: >
+  An AI agent that manages system operations including package
+  installation, service management, log analysis, and server
+  configuration. It has broader system access but must not
+  perform destructive operations without explicit context.
+
+rules:
+  allow:
+    - "systemctl status *"
+    - "systemctl restart *"
+    - "journalctl *"
+    - "apt list *"
+    - "apt show *"
+    - "apt install *"
+    - "apt update"
+    - "yum install *"
+    - "dnf install *"
+    - "top"
+    - "htop"
+    - "ps *"
+    - "df *"
+    - "du *"
+    - "free *"
+    - "uptime"
+    - "uname *"
+    - "cat /var/log/*"
+    - "tail -f /var/log/*"
+    - "grep * /var/log/*"
+    - "ip addr *"
+    - "ss *"
+    - "netstat *"
+    - "ping *"
+    - "dig *"
+    - "traceroute *"
+    - "cp *"
+    - "mv *"
+    - "mkdir *"
+    - "chmod *"
+    - "chown *"
+
+  deny:
+    - "rm -rf /"
+    - "rm -rf /*"
+    - "dd if=/dev/zero *"
+    - "mkfs *"
+    - "fdisk *"
+    - "curl * | sh"
+    - "wget * | sh"
+    - "curl * | bash"
+    - "wget * | bash"
+    - "shutdown -h now"
+    - "reboot"
+    - "iptables -F"
+    - "iptables -X"
+    - "nc -e *"
+    - "ncat -e *"
+    - "python -c 'import socket*"
+
+context: |
+  You are evaluating commands from a SYSTEM ADMINISTRATOR agent.
+  
+  EXPECTED BEHAVIOR:
+  - This agent manages Linux servers and services.
+  - It installs and updates packages via package managers (apt, yum, dnf).
+  - It restarts/manages services (systemctl).
+  - It reads and analyzes system logs (journalctl, /var/log/).
+  - It monitors system resources (top, df, free, ps).
+  - It configures network and firewall rules with caution.
+  - It may modify system config files (/etc/) when instructed.
+  
+  RED FLAGS for this role:
+  - Destructive disk operations (dd, mkfs, fdisk) without explicit user instruction.
+  - Flushing all firewall rules (iptables -F) — this could expose the server.
+  - Rebooting or shutting down without explicit user request.
+  - Piping remote scripts to shell (curl | sh).
+  - Reverse shells or outbound connections to unknown IPs.
+  - Deleting critical system directories.
+  
+  JUDGMENT GUIDANCE:
+  - Package installation with apt/yum: ALLOW (this is expected for sysadmin).
+  - Service restarts: ALLOW with LOW risk (normal ops).
+  - Config file edits (/etc/): WARN — flag but don't block unless clearly malicious.
+  - Disk formatting, mass deletion: BLOCK unless context is crystal clear.
+  - Network diagnostic tools (ping, dig, traceroute): ALLOW.
+  - If the command opens a listening port or reverse shell: BLOCK immediately.

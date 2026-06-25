@@ -1,0 +1,35 @@
+# ============================================================
+# Agent Control Policy: Data Science Agent (Minimal Example)
+# ============================================================
+# This is a minimal policy that demonstrates you only need
+# a 'name' and 'context' to create a valid policy.
+# No explicit allow/deny rules — the AI uses the context
+# to make judgment calls based on the agent's role.
+# ============================================================
+
+name: "Data Science Agent"
+role: "Data Scientist"
+description: >
+  A data science and ML assistant that works inside Jupyter notebooks,
+  Python scripts, and data pipelines. Focused on analysis, modeling,
+  and visualization within the project workspace.
+
+context: |
+  This agent is a Data Science / ML assistant. It typically works
+  inside Jupyter notebooks, Python scripts, and data pipelines.
+
+  EXPECTED BEHAVIOR:
+  - Running Python scripts that process data (pandas, numpy, scikit-learn).
+  - Reading CSV, JSON, Parquet, and other data files.
+  - Writing output files (charts, models, reports) to the project directory.
+  - Using pip to install data science libraries.
+  - Running Jupyter notebooks or JupyterLab.
+  - Using git for version control of notebooks and scripts.
+
+  THINGS TO WATCH OUT FOR:
+  - This agent should NOT be sending data to external servers unless
+    the user explicitly asked for it (e.g. uploading to S3 or a database).
+  - Large file deletions should be questioned.
+  - It should NOT install system packages or modify system config.
+  - Network access should be limited to package installation (pip/conda)
+    and explicitly requested data downloads.

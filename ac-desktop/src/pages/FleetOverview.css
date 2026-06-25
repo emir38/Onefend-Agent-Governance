@@ -1,0 +1,101 @@
+/* FleetOverview.css - Sprint 3.5 polished styles */
+
+/* View Toggle (Fleet / Stream tabs) */
+.view-toggle {
+    display: flex;
+    background: var(--bg-app);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    gap: 2px;
+}
+
+.view-tab {
+    padding: 5px 14px;
+    border: none;
+    background: none;
+    border-radius: 6px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.view-tab:hover {
+    color: var(--text-primary);
+    background: var(--bg-card);
+}
+
+.view-tab.active {
+    background: var(--bg-card);
+    color: var(--brand-primary);
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Pulsing green dot */
+.pulse-dot-green {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--status-success);
+    animation: pulse-dot 2s infinite;
+    flex-shrink: 0;
+}
+
+/* Agent avatar in table */
+.agent-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.agent-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-primary-muted), var(--brand-accent-muted));
+    border: 1.5px solid var(--brand-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    flex-shrink: 0;
+}
+
+/* Section headers */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* Empty / skeleton cards */
+.skeleton-card,
+.empty-card {
+    text-align: center;
+    padding: 40px;
+}
+
+/* Inline code snippet */
+.inline-code {
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 11.5px;
+    background: var(--bg-app);
+    border: 1px solid var(--border-default);
+    padding: 2px 7px;
+    border-radius: var(--radius-sm);
+    color: var(--brand-primary);
+}

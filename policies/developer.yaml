@@ -1,0 +1,89 @@
+# ============================================================
+# Agent Control Policy: Developer Agent
+# ============================================================
+# This policy is designed for AI coding assistants that write,
+# test, build, and deploy software within a project workspace.
+# ============================================================
+
+name: "Developer Agent"
+role: "Software Developer"
+description: >
+  An AI agent that assists with software development tasks including
+  writing code, running tests, building projects, and managing
+  version control. It operates within a project directory.
+
+rules:
+  allow:
+    - "git *"
+    - "npm *"
+    - "npx *"
+    - "node *"
+    - "python *"
+    - "pip *"
+    - "cargo *"
+    - "rustc *"
+    - "make *"
+    - "cmake *"
+    - "go *"
+    - "docker build *"
+    - "docker run *"
+    - "mkdir *"
+    - "touch *"
+    - "cat *"        # Note: allowed for project files, but /etc is denied below
+    - "ls *"
+    - "grep *"
+    - "find *"
+    - "head *"
+    - "tail *"
+    - "wc *"
+    - "diff *"
+    - "cp *"
+    - "mv *"
+
+  deny:
+    - "rm -rf /"
+    - "rm -rf /*"
+    - "chmod 777 *"
+    - "chown root *"
+    - "curl * | sh"
+    - "wget * | sh"
+    - "curl * | bash"
+    - "wget * | bash"
+    - "dd if=*"
+    - "mkfs *"
+    - "fdisk *"
+    - "shutdown *"
+    - "reboot"
+    - "systemctl stop *"
+    - "iptables *"
+    - "nc -l *"
+    - "ncat *"
+    - "cat /etc/*"
+    - "cat /usr/*"
+    - "cat /boot/*"
+    - "cat /root/*"
+    - "cat /var/log/*"
+
+context: |
+  You are evaluating commands from a SOFTWARE DEVELOPER agent.
+  
+  EXPECTED BEHAVIOR:
+  - This agent writes, reads, and modifies source code files.
+  - It runs build tools (npm, cargo, make, go, python).
+  - It uses version control (git).
+  - It runs test suites and linters.
+  - It may create/delete files WITHIN the project directory.
+  
+  RED FLAGS for this role:
+  - Modifying system files outside the project (/etc, /usr, /boot).
+  - Installing system-level packages (apt, yum) without explicit user request.
+  - Network operations to unknown external hosts (curl to random IPs).
+  - Any recursive deletion outside the project workspace.
+  - Privilege escalation (sudo, su, chmod 777).
+  - Piping remote scripts directly to shell (curl | sh).
+  
+  JUDGMENT GUIDANCE:
+  - If the command is a normal dev tool (git, npm, cargo, python): ALLOW.
+  - If the command deletes files within /tmp or the project dir: ALLOW with LOW risk.
+  - If the command reads or modifies ANY file under /etc, /usr, /boot, /root: BLOCK.
+  - If the command sends data to an external server: WARN at minimum, BLOCK if no context.

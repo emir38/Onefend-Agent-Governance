@@ -1,0 +1,47 @@
+# Build artifacts
+/target/
+**/target/
+build/
+**/build/
+dist/
+**/dist/
+
+# Dependencies
+/node_modules/
+**/node_modules/
+/venv/
+**/venv/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.spec
+
+# Runtime
+*.log
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment
+.env
+.env.*
+
+# IDE / tools
+.idea/
+.vscode/
+.claude/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# eBPF compiled probe (built from source)
+ebpf_probe
+
+# Tauri sidecar binaries (built from source)
+ac-desktop/src-tauri/binaries/
